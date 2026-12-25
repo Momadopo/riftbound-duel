@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 28
+  companyName: Riftbound
+  productName: Riftbound Duel
+  defaultScreenWidth: 1280
+  defaultScreenHeight: 720
+  defaultScreenWidthWeb: 1280
+  defaultScreenHeightWeb: 720
+  runInBackground: 1
+  resizableWindow: 1
+  fullscreenMode: 3
+  bundleVersion: 0.1.0
+  applicationIdentifier:
+    Standalone: edu.riftbound.duel
+  activeInputHandler: 1
