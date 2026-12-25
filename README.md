@@ -1,6 +1,6 @@
 # Riftbound: Duel
 
-[![Tests](https://github.com/Momadopo/riftbound-duel/actions/workflows/tests.yml/badge.svg)](https://github.com/Momadopo/riftbound-duel/actions/workflows/tests.yml)
+[![Tests](https://github.com/Momadopo/riftbound-duel-core/actions/workflows/tests.yml/badge.svg)](https://github.com/Momadopo/riftbound-duel-core/actions/workflows/tests.yml)
 
 A 3D elemental fighting game for Windows, made with Unity and C#. Play alone against the computer, or with
 2 to 4 PCs on the same local network.
@@ -19,13 +19,14 @@ A 3D elemental fighting game for Windows, made with Unity and C#. Play alone aga
 
 ## How it works
 
-| Folder | What it does |
-| --- | --- |
-| `Assets/Game/Core` | The game rules: movement, combat, elements, computer opponent. It does not use Unity, so it can be tested on its own |
-| `Assets/Game/Net` | LAN sessions, network messages and a simulator for slow connections |
-| `Assets/Game/Presentation` | Camera, fighters, arena, effects, sound and menus |
-| `Assets/Game/Editor` | Import rules and the Windows build |
-| `Tests` | Checks for the rules, and for the game inside Unity |
+The game is split into several repositories. Git puts each one in its place when you clone this one.
+
+| Repository | Folder here | What it does |
+| --- | --- | --- |
+| **riftbound-duel** (this one) | `Assets/Game` | Camera, fighters, arena, effects, menus and the Windows build |
+| [riftbound-duel-core](https://github.com/Momadopo/riftbound-duel-core) | `Assets/Game/Core` | The game rules and their tests. It does not use Unity |
+| [riftbound-duel-multiplayer](https://github.com/Momadopo/riftbound-duel-multiplayer) | `Assets/Game/Net` | LAN play |
+| [riftbound-duel-art](https://github.com/Momadopo/riftbound-duel-art) | `Assets/Resources` | Art and sounds |
 
 **Multiplayer:** one PC is the host and decides what really happens, 60 times a second. The other players see
 their own movement at once, because their PC predicts it and then corrects itself when the host answers. In a
@@ -34,8 +35,13 @@ simulated connection with a 150 ms delay and 3% lost data, 95% of the correction
 ## Run it
 
 1. Install Unity **6000.3.20f1** with Windows Build Support.
-2. Clone this repository and add the folder in Unity Hub.
-3. In Unity, choose **Riftbound → Open Demo Scene** and press Play.
+2. Clone this repository **with its linked repositories**:
+
+   ```bash
+   git clone --recurse-submodules https://github.com/Momadopo/riftbound-duel.git
+   ```
+
+3. Add the folder in Unity Hub. In Unity, choose **Riftbound → Open Demo Scene** and press Play.
 4. To make a Windows build, choose **Riftbound → Build Windows x64**.
 
 The realistic fighters come from Adobe Mixamo. Their files cannot be shared publicly, so they are not in this
@@ -61,13 +67,17 @@ git clone https://github.com/Momadopo/riftbound-duel-characters.git Assets/Resou
 
 ## Tests
 
-The 30 core checks run without Unity. They need the [.NET 8 SDK](https://dotnet.microsoft.com/download):
+The 30 checks of the game rules are in [riftbound-duel-core](https://github.com/Momadopo/riftbound-duel-core)
+and run on GitHub after every push:
 
 ```bash
-dotnet run --project Tests/CoreChecks
+dotnet run --project Assets/Game/Core/Tests~
 ```
 
-GitHub runs them on every push.
+## Making a change
+
+1. Change the files and commit them in the repository they belong to, for example `Assets/Game/Core`.
+2. Then commit in this repository too, so that it points to the new version.
 
 ## Credits
 

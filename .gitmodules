@@ -1,0 +1,9 @@
+[submodule "Assets/Game/Core"]
+	path = Assets/Game/Core
+	url = ../riftbound-duel-core.git
+[submodule "Assets/Game/Net"]
+	path = Assets/Game/Net
+	url = ../riftbound-duel-multiplayer.git
+[submodule "Assets/Resources"]
+	path = Assets/Resources
+	url = ../riftbound-duel-art.git

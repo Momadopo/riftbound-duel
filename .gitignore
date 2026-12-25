@@ -13,11 +13,5 @@
 .vscode/
 .idea/
 
-# Test build output
-/Tests/CoreChecks/bin/
-/Tests/CoreChecks/obj/
 __pycache__/
 
-# Adobe Mixamo files: they must never be uploaded to this repository
-/Assets/Resources/Characters/
-/Assets/Resources/Characters.meta
