@@ -84,4 +84,4 @@ dotnet run --project Assets/Game/Core/Tests~
 - Made by a student team for a university Computer Graphics course.
 - Fighters and animations in the screenshots: [Adobe Mixamo](https://www.mixamo.com).
 - Announcer voice and impact sounds: [Kenney](https://www.kenney.nl) (CC0).
-- Menu background, sky, floor and wall textures were made with an AI image generator.
+- Hero pictures, menu background, sky, floor and wall textures were made with an AI image generator.
